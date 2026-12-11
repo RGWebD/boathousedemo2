@@ -288,3 +288,6 @@ h1{font-size:clamp(3rem,7vw,6.4rem)}h2{font-size:clamp(2.4rem,5vw,4.6rem)}h3{fon
 @media(hover:hover){.ag-wrap .aisle:hover{transform:translateY(-10px) perspective(900px) rotateX(2deg)}}
 @media(max-width:1200px){.ag-wrap .aisle:first-child .a-ph{inset:0}.ag-wrap .aisle:first-child::before{background:linear-gradient(180deg,rgba(3,21,32,.08) 0%,rgba(3,21,32,.55) 42%,rgba(3,21,32,.94) 70%,#031520 100%)}.ag-wrap .aisle:first-child .a-tx{max-width:none}}
 @media(max-width:760px){.ag-wrap .aisle .a-tag{bottom:auto;top:54px;right:10px;left:auto;font-size:.46rem;letter-spacing:.06em}.ag-wrap .aisle:first-child .a-tag{top:20px;right:12px}.ag-wrap .aisle:first-child .a-tx{padding:18px}}
+
+/* no visible captions/labels on photos */
+.osd,.pc-flag,.a-no{display:none!important}

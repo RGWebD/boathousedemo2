@@ -10,7 +10,7 @@ def fig(key,pre,cls='ph',sizes='(max-width:760px) 92vw, 44vw'): return f'<figure
 def aisle(s,pre,n):
     mel=s['loc']=='melbourne'; tag="Service bay · Melbourne" if mel else "Both ports"; no=f'{n:02d}'
     return f'''<a class="aisle {"bay" if mel else "both"}" href="{pre}services/{s["slug"]}/"><div class="a-ph">{img(s["ph"],pre,sizes="(max-width:760px) 80vw, 380px")}</div>
-<span class="a-no" aria-hidden="true">AISLE {no}</span><span class="a-tag">{tag}</span>
+<span class="a-tag">{tag}</span>
 <div class="a-tx"><span class="ico">{IC[s["icon"]]}</span><h3>{E(s["name"])}</h3><p>{E(s["short"])}</p><span class="a-go">Pull up {IC["arrow"]}</span></div></a>'''
 def brand(pre,light=True):
     return f'<a class="brand" href="{pre or "./"}" aria-label="{E(NAME)} home"><img src="{pre}img/mark-cream.png" alt="" width="150" height="40"><span><b>BOATHOUSE</b><small>Discount Marine</small></span></a>'
@@ -100,7 +100,7 @@ def mfd(keys,pre,osd,eager=True,big=False):
     else: ctl='<div class="mfd-keys" aria-hidden="true"><span></span><span></span></div>'
     big_c=" big" if big else ""
     return f'''<div class="mfd{big_c}" data-port role="region" aria-roledescription="carousel" aria-label="Store photos"><div class="mfd-bz"><div class="mfd-top" aria-hidden="true"><b>BOATHOUSE</b><span>GPS ● 12 SAT</span></div>
-<div class="mfd-scr">{sl}<canvas class="sonar" width="200" height="150" aria-hidden="true"></canvas><div class="osd"><span class="osd-l" aria-live="polite">{E(osd[0])}</span><span class="osd-r" aria-hidden="true">SOG <b>0.0</b> KN</span></div><div class="grid-ov" aria-hidden="true"></div></div>
+<div class="mfd-scr">{sl}<canvas class="sonar" width="200" height="150" aria-hidden="true"></canvas><div class="grid-ov" aria-hidden="true"></div></div>
 <div class="mfd-side">{ctl}<span class="mfd-led" aria-hidden="true"></span></div></div></div>'''
 def water(): return '<canvas class="water" data-water aria-hidden="true"></canvas>'
 def hero_sub(kick,h1,answer,photo,pre,ctas=None,osd=None,ghost=None):
@@ -119,7 +119,7 @@ def stores_block(pre,only=None):
     for k in (only or ['melbourne','jacksonville']):
         L=LOC[k]; ph='mlbfront' if k=='melbourne' else 'storefront'; cl='mlb' if k=='melbourne' else 'jax'
         flag='MLB' if k=='melbourne' else 'JAX'; bc='or' if k=='melbourne' else 'tl'
-        out+=f'''<article class="port-card {cl}"><div class="pc-ph">{img(ph,pre,sizes="(max-width:760px) 92vw, 560px")}<span class="pc-flag" aria-hidden="true">PORT · {flag}</span></div><div class="pc-tx"><p class="coord">{L["lat"]:.4f}° N · {abs(L["lng"]):.4f}° W</p><h3>{E(L["name"])} store</h3><p class="role">{E(L["role"])}</p>
+        out+=f'''<article class="port-card {cl}"><div class="pc-ph">{img(ph,pre,sizes="(max-width:760px) 92vw, 560px")}</div><div class="pc-tx"><p class="coord">{L["lat"]:.4f}° N · {abs(L["lng"]):.4f}° W</p><h3>{E(L["name"])} store</h3><p class="role">{E(L["role"])}</p>
 <p class="pl">{IC["pin"]} <a href="{L["gmaps"]}" rel="noopener">{L["addr"]}, {L["city"]}, FL {L["zip"]}</a></p><p class="pl">{IC["clock"]} Mon to Sat 8:30 AM to 5:30 PM · Sun 9 AM to 5 PM</p>
 <p class="sound"><b>{L["rating"]}</b> stars on Google from <b>{L["count"]}</b> reviews</p><div class="ctas">{call(L,bc,"Call "+L["phone"])}<a class="btn gh" href="{pre}{L["slug"]}/"><span>{L["name"]} store page</span></a></div></div></article>'''
     return out
