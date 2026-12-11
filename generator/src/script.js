@@ -46,7 +46,7 @@ $$('[data-port]').forEach(ph=>{const sl=$$('.sl',ph),lab=$('.osd-l',ph),cv=$('.s
   const swap=()=>{sl[i].classList.remove('on');i=j;sl[i].classList.add('on');busy=false};
   try{sonar(swap)}catch(e){swap()}
   setTimeout(()=>{if(busy&&!sl[j].classList.contains('on'))swap()},900)};
- const auto=()=>{clearInterval(t);if(!RM)t=setInterval(()=>{if(!document.hidden&&!ph.matches(':hover,:focus-within')&&Date.now()>manualUntil)go(1)},4800)};
+ const auto=()=>{clearInterval(t);if(!RM)t=setInterval(()=>{if(!document.hidden&&!ph.matches(':hover')&&!ph.querySelector(':focus-visible')&&Date.now()>manualUntil)go(1)},4800)};
  $$('[data-pnav]',ph).forEach(btn=>{let armed=false,pt=false;
   const act=d=>{manualUntil=Date.now()+8000;go(d);auto()};
   btn.addEventListener('pointerdown',e=>{if(e.button!==0)return;armed=true;pt=true;btn.classList.add('pressed');try{btn.setPointerCapture(e.pointerId)}catch(_){}});
