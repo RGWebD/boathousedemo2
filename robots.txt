@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+Disallow: /boathousedemo2/admin/
+
+Sitemap: https://rgwebd.github.io/boathousedemo2/sitemap.xml
