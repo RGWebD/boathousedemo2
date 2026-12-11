@@ -67,3 +67,12 @@ if __name__=='__main__':
     for a in A: area_page(a)
     about_page(); reviews_page(); gallery_page(); contact_page(); nf_page(); admin_page(); seo()
     print('built',len(PAGES),'indexable pages')
+
+import re as _re,hashlib as _h2
+_v=_h2.md5(b"".join(open(SRC+"/"+f,"rb").read() for f in ["styles.css","script.js","admin.css","admin.js"])).hexdigest()[:8]
+for _root,_d,_fs in os.walk(OUT):
+    for _f in _fs:
+        if _f.endswith(".html"):
+            _p=os.path.join(_root,_f);_s=open(_p).read()
+            _n=_re.sub(r'((?:styles|script|admin)\.(?:css|js))(?:\?v=[0-9a-f]+)?"',lambda m:m.group(1)+'?v='+_v+'"',_s)
+            if _n!=_s: open(_p,"w").write(_n)

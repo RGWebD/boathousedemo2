@@ -1,3 +1,5 @@
+import hashlib as _hl
+ASSET_V=_hl.md5(open(__file__.rsplit("/",1)[0]+"/src/styles.css","rb").read()+open(__file__.rsplit("/",1)[0]+"/src/script.js","rb").read()).hexdigest()[:8]
 ML=LOC['melbourne']; JX=LOC['jacksonville']
 DTEL='+1'+DIRECT.replace('-','')
 def call(loc,cls='nv',label=None): return f'<a class="btn {cls}" href="tel:{loc["tel"]}">{IC["phone"]}<span>{label or "Call "+loc["name"]}</span></a>'
@@ -88,9 +90,9 @@ def page(rel,title,desc,body,cur='',ld=None,cta=('Need a part, a motor or a trai
     h=f'''<!doctype html><html lang="en"><head><meta charset="utf-8">{extra}<meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{E(title)}</title><meta name="description" content="{E(desc)}"><meta name="robots" content="{robots}"><link rel="canonical" href="{url}">
 <meta property="og:type" content="website"><meta property="og:title" content="{E(title)}"><meta property="og:description" content="{E(desc)}"><meta property="og:url" content="{url}"><meta property="og:image" content="{BASE}img/og.jpg"><meta name="twitter:card" content="summary_large_image"><meta name="theme-color" content="#031520">
-<link rel="icon" href="{pre}img/favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="{pre}img/favicon-180.png">{FONTS}<link rel="stylesheet" href="{pre}styles.css">
+<link rel="icon" href="{pre}img/favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="{pre}img/favicon-180.png">{FONTS}<link rel="stylesheet" href="{pre}styles.css?v={ASSET_V}">
 <script type="application/ld+json">{J({"@context":"https://schema.org","@graph":g})}</script></head><body class="{bodycls}">
-{header(pre,cur)}<main id="main">{body.replace("__P__",pre)}</main>{footer(pre,cta)}<script src="{pre}script.js" defer></script></body></html>'''
+{header(pre,cur)}<main id="main">{body.replace("__P__",pre)}</main>{footer(pre,cta)}<script src="{pre}script.js?v={ASSET_V}" defer></script></body></html>'''
     p=os.path.join(OUT,rel); os.makedirs(os.path.dirname(p) or OUT,exist_ok=True); open(p,'w').write(h)
     if robots.startswith('index'): PAGES.append((rel.replace('index.html',''),title,desc))
 def mfd(keys,pre,osd,eager=True,big=False):

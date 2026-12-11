@@ -291,3 +291,9 @@ h1{font-size:clamp(3rem,7vw,6.4rem)}h2{font-size:clamp(2.4rem,5vw,4.6rem)}h3{fon
 
 /* no visible captions/labels on photos */
 .osd,.pc-flag,.a-no{display:none!important}
+
+/* chartplotter buttons: pressed state, no tilt shift while pointing at the controls */
+.mfd-keys button{touch-action:manipulation;-webkit-tap-highlight-color:transparent;transition:transform .12s,background .15s,color .15s,box-shadow .15s}
+.mfd-keys button:hover{background:linear-gradient(160deg,#4a5860,#1d252a);color:var(--tl)}
+.mfd-keys button:active,.mfd-keys button.pressed{transform:translateY(2px) scale(.92);background:var(--tl);color:#002520;box-shadow:inset 0 2px 6px rgba(0,0,0,.45),0 0 0 3px rgba(47,230,200,.35)}
+.mfd-keys button:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
