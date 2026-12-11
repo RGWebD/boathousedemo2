@@ -24,6 +24,17 @@ P={ # key -> alt, w, h  (all from the Jacksonville Google listing photos)
  'alumacraft':('Forklift loading a stack of new Alumacraft jon boats off a delivery trailer',2000,1500),
  'honda':('New Honda outboard motors on display stands in the showroom',1500,2000),
  'rods':('Aisle of fishing rods and tackle displays inside the store',1500,2000),
+
+ 'mlbfront':('Boathouse Discount Marine Melbourne storefront on Harbor City Blvd under a clear blue sky',640,480),
+ 'cleaning':('Shelves of boat soaps, waxes, cleaners and teak care products',2000,1500),
+ 'hardware':('Pegboard wall of stainless marine hardware, hinges and fittings',2000,1500),
+ 'rope':('Racks of rope spools for dock lines and anchor line',2000,1500),
+ 'boattrailer':('Center console boat sitting on a trailer in the lot',2000,1500),
+ 'blueboxes':('Shelves stacked high with boxed marine gear',2000,1500),
+ 'mlbfloor':('Wide view down the main aisle of the Melbourne store',1920,1080),
+ 'mlbbins':('Long run of labeled parts drawers on the Melbourne store floor',960,720),
+ 'seats':('Rows of new boat seats in white, gray and blue',960,720),
+ 'mercury':('Row of new Mercury outboard motors on a red display stand',2000,1500),
 }
 REVIEWS=[
  ('Mike Pondiscio','Google review · Melbourne','Really impressed with the volume and variety of their inventory. It\'s like west marine and tractor supply had a baby together. Prices are pretty good. Better than I expected.  Wish I had thought to take pictures in the store while I was taking inventory.'),
