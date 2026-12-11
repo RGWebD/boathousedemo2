@@ -45,16 +45,15 @@ $$('[data-port]').forEach(ph=>{const sl=$$('.sl',ph),lab=$('.osd-l',ph),cv=$('.s
  const auto=()=>{clearInterval(t);if(!RM)t=setInterval(()=>{if(!document.hidden&&!ph.matches(':hover,:focus-within'))go(1)},4800)};
  $$('[data-pnav]',ph).forEach(b=>b.addEventListener('click',()=>{go(+b.dataset.pnav);auto()}));auto();setTimeout(()=>sl.forEach(s=>$('img',s).loading='eager'),1500)});
 // scroll-driven
-const tach=$$('.tach-s i');const gh=$$('[data-gx], .sh-ghost span');const hs=$('.hscroll'),track=hs&&$('.hs-track',hs);const rt=$('.route');const ramp=$('.launch');
+const tach=$$('.tach-s i');const gh=$$('[data-gx], .sh-ghost span');const rt=$('.route');const ramp=$('.launch');
 const rtp=rt&&$('.rt-trail',rt),boat=rt&&$('.boat',rt),rtLen=rtp?rtp.getTotalLength():0;if(rtp){rtp.style.strokeDasharray=rtLen;rtp.style.strokeDashoffset=rtLen}
 const pars=$$('.fr-ph');const mfds=$$('.hero .mfd, .sh .mfd');const floats=$$('.float');
-const sizeHs=()=>{if(!hs)return;if(innerWidth<=760){hs.style.removeProperty('--hsh');return}const ex=track.scrollWidth-innerWidth+80;hs.style.setProperty('--hsh',(innerHeight+Math.max(0,ex))+'px');hs.dataset.ex=Math.max(0,ex)};sizeHs();addEventListener('resize',sizeHs);addEventListener('load',sizeHs);
 let tick=false;const onS=()=>{tick=false;const y=scrollY,H=innerHeight,p=Math.min(1,y/((D.scrollHeight-H)||1));
  const on=Math.round(p*tach.length);tach.forEach((e,k)=>e.classList.toggle('on',k<on));
  if(!RM){gh.forEach(e=>{const d=e.dataset.gx?+e.dataset.gx:-1;e.style.setProperty('--gx',(y*.35*d).toFixed(1))});
   pars.forEach(e=>{const r=e.getBoundingClientRect();if(r.bottom<0||r.top>H)return;e.style.setProperty('--par',((r.top+r.height/2-H/2)/H).toFixed(3))})}
- if(hs&&innerWidth>760){const r=hs.getBoundingClientRect(),ex=+hs.dataset.ex||0,q=Math.min(1,Math.max(0,-r.top/((r.height-H+78)||1)));track.style.setProperty('--hx',(-q*ex).toFixed(1)+'px');hs.style.setProperty('--hp',q.toFixed(3))}
- if(rt){const r=rt.getBoundingClientRect();let q=innerWidth<=1100?Math.min(1,Math.max(0,(H*.8-r.top)/(r.height))):Math.min(1,Math.max(0,-r.top/((r.height-H)||1)));if(RM)q=1;
+
+ if(rt){const r=rt.getBoundingClientRect();let q=Math.min(1,Math.max(0,(H*.85-r.top)/(r.height*.75)));if(RM)q=1;
   rtp.style.strokeDashoffset=rtLen*(1-q);const pt=rtp.getPointAtLength(rtLen*q),p2=rtp.getPointAtLength(Math.min(rtLen,rtLen*q+2));const ang=Math.atan2(p2.y-pt.y,p2.x-pt.x)*180/Math.PI;boat.setAttribute('transform',`translate(${pt.x} ${pt.y}) rotate(${ang})`);
   $$('.rt-c',rt).forEach((c,k)=>c.classList.toggle('on',k===0?q<.55:q>=.55))}
  if(ramp){const r=ramp.getBoundingClientRect();const q=RM?1:Math.min(1,Math.max(0,(H*.85-r.top)/(r.height*.8)));ramp.style.setProperty('--q',q.toFixed(3));$$('.legs li',ramp).forEach((l,k)=>{if(q>=k/4+.05)l.classList.add('on')})}};
