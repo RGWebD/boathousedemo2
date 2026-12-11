@@ -85,11 +85,11 @@ def page(rel,title,desc,body,cur='',ld=None,cta=('Need a part, a motor or a trai
        {'@type':'WebPage','@id':url+'#page','url':url,'name':title,'description':desc,'isPartOf':{'@id':BASE+'#site'},'about':{'@id':BASE+'#org'},'primaryImageOfPage':BASE+f'img/{og}.webp','speakable':{'@type':'SpeakableSpecification','cssSelector':['h1','.answer']}}]
     if crumb: g.append({'@type':'BreadcrumbList','itemListElement':[{'@type':'ListItem','position':i+1,'name':n,'item':BASE+u} for i,(n,u) in enumerate(crumb)]})
     g+=ld or []
-    h=f'''<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+    h=f'''<!doctype html><html lang="en"><head><meta charset="utf-8">{extra}<meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{E(title)}</title><meta name="description" content="{E(desc)}"><meta name="robots" content="{robots}"><link rel="canonical" href="{url}">
 <meta property="og:type" content="website"><meta property="og:title" content="{E(title)}"><meta property="og:description" content="{E(desc)}"><meta property="og:url" content="{url}"><meta property="og:image" content="{BASE}img/og.jpg"><meta name="twitter:card" content="summary_large_image"><meta name="theme-color" content="#031520">
 <link rel="icon" href="{pre}img/favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="{pre}img/favicon-180.png">{FONTS}<link rel="stylesheet" href="{pre}styles.css">
-<script type="application/ld+json">{J({"@context":"https://schema.org","@graph":g})}</script>{extra}</head><body class="{bodycls}">
+<script type="application/ld+json">{J({"@context":"https://schema.org","@graph":g})}</script></head><body class="{bodycls}">
 {header(pre,cur)}<main id="main">{body.replace("__P__",pre)}</main>{footer(pre,cta)}<script src="{pre}script.js" defer></script></body></html>'''
     p=os.path.join(OUT,rel); os.makedirs(os.path.dirname(p) or OUT,exist_ok=True); open(p,'w').write(h)
     if robots.startswith('index'): PAGES.append((rel.replace('index.html',''),title,desc))
